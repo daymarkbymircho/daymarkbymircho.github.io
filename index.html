@@ -13,25 +13,54 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=4">
+<script>
+/* Language, decided before first paint: ?lang= in the URL, then the saved choice, then the browser language. */
+(function(){
+  var KEY='daymark-site-lang', lang=null, q=null;
+  function ok(v){return v==='en'||v==='es';}
+  try{ q=(new URLSearchParams(location.search).get('lang')||'').toLowerCase(); }catch(e){}
+  if(ok(q)){ lang=q; try{ localStorage.setItem(KEY,lang); }catch(e){} }
+  if(!lang){ try{ var s=localStorage.getItem(KEY); if(ok(s)) lang=s; }catch(e){} }
+  if(!lang){
+    var list=[];
+    try{
+      if(navigator.languages&&navigator.languages.length) list=Array.prototype.slice.call(navigator.languages);
+      else if(navigator.language) list=[navigator.language];
+    }catch(e){}
+    lang='en';
+    for(var i=0;i<list.length;i++){
+      if(typeof list[i]!=='string') continue;
+      var v=list[i].toLowerCase();
+      if(v.indexOf('es')===0){ lang='es'; break; }
+      if(v.indexOf('en')===0){ lang='en'; break; }
+    }
+  }
+  document.documentElement.lang=lang;
+})();
+</script>
+<link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
 
 <header class="nav" id="top">
   <div class="nav-in">
-    <a class="brand" href="#top" aria-label="Daymark by Mircho — home">
+    <a class="brand" href="#top" aria-label="Daymark by Mircho — home" data-es-aria-label="Daymark by Mircho — inicio">
       <img class="brand-mark" src="assets/daymark-mark.png" alt="" width="36" height="36">
       <span class="brand-text">Daymark <span class="dot">•</span> <em>by Mircho</em></span>
     </a>
-    <nav class="links" aria-label="Page sections">
-      <a href="#layouts">Layouts</a>
-      <a href="#what-you-get">What You Get</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#partner">Partner</a>
-      <a href="#contact">Contact</a>
+    <nav class="links" aria-label="Page sections" data-es-aria-label="Secciones de la página">
+      <a href="#layouts"><span class="l-en" lang="en">Layouts</span><span class="l-es" lang="es">Diseños</span></a>
+      <a href="#what-you-get"><span class="l-en" lang="en">What You Get</span><span class="l-es" lang="es">Qué incluye</span></a>
+      <a href="#pricing"><span class="l-en" lang="en">Pricing</span><span class="l-es" lang="es">Precios</span></a>
+      <a href="#partner"><span class="l-en" lang="en">Partner</span><span class="l-es" lang="es">Socios</span></a>
+      <a href="#contact"><span class="l-en" lang="en">Contact</span><span class="l-es" lang="es">Contacto</span></a>
     </nav>
-    <a class="btn btn-orange btn-sm nav-cta" href="https://daymarkbymircho.gumroad.com/l/Daymark" rel="noopener">Get Full File — $49</a>
-    <a class="nav-pricing" href="#pricing">Pricing</a>
+    <a class="btn btn-orange btn-sm nav-cta" href="https://daymarkbymircho.gumroad.com/l/Daymark" rel="noopener"><span class="l-en" lang="en">Get Full File — $49</span><span class="l-es cta-long" lang="es">Obtener el archivo completo — $49</span><span class="l-es cta-short" lang="es">Archivo completo — $49</span></a>
+    <div class="lang-switch" role="group" aria-label="Language / Idioma">
+      <button type="button" data-set-lang="en" lang="en" aria-pressed="true" aria-label="English">EN</button>
+      <button type="button" data-set-lang="es" lang="es" aria-pressed="false" aria-label="Español">ES</button>
+    </div>
+    <a class="nav-pricing" href="#pricing"><span class="l-en" lang="en">Pricing</span><span class="l-es" lang="es">Precios</span></a>
   </div>
 </header>
 
@@ -39,24 +68,24 @@
 <section class="hero">
   <div class="hero-in">
     <div class="hero-copy">
-      <p class="tagline">We'll make your year!</p>
-      <p class="eyebrow"><span class="pip"></span> One file · No account · No subscription</p>
-      <h1>Print &amp; digital calendars for your <span class="hl">church, school, or team.</span></h1>
-      <p class="lead">One file, in your browser, with no account and no subscription. Show a full year, 6 months, 4 months, a single month, or a full week on one page — ready to print for bulletin boards or share as a crisp PDF by email, newsletter, website, or phone.</p>
+      <p class="l-en tagline" lang="en">We'll make your year!</p><p class="l-es tagline" lang="es">¡Haremos de tu año algo especial!</p>
+      <p class="eyebrow"><span class="pip"></span> <span class="l-en" lang="en">One file · No account · No subscription</span><span class="l-es" lang="es">Un archivo · Sin cuenta · Sin suscripción</span></p>
+      <h1 class="l-en" lang="en">Print &amp; digital calendars for your <span class="hl">church, school, or team.</span></h1><h1 class="l-es" lang="es">Calendarios impresos y digitales para tu <span class="hl">iglesia, escuela o equipo.</span></h1>
+      <p class="l-en lead" lang="en">One file, in your browser, with no account and no subscription. Show a full year, 6 months, 4 months, a single month, or a full week on one page — ready to print for bulletin boards or share as a crisp PDF by email, newsletter, website, or phone.</p><p class="l-es lead" lang="es">Un solo archivo, en tu navegador, sin cuenta y sin suscripción. Muestra un año completo, 6 meses, 4 meses, un solo mes o una semana completa en una página, listo para imprimir y colocar en tableros de anuncios o para compartir como un PDF nítido por correo, boletín, sitio web o teléfono.</p>
       <div class="cta-row" id="hero-cta">
-        <a class="btn btn-orange btn-lg" href="https://daymarkbymircho.gumroad.com/l/Daymark" rel="noopener">Get Full File — $49</a>
-        <a class="btn btn-ghost btn-lg" href="https://daymarkbymircho.gumroad.com/l/daymark-sample" rel="noopener">Try Free Sample</a>
+        <a class="btn btn-orange btn-lg" href="https://daymarkbymircho.gumroad.com/l/Daymark" rel="noopener"><span class="l-en" lang="en">Get Full File — $49</span><span class="l-es" lang="es">Obtener el archivo completo — $49</span></a>
+        <a class="btn btn-ghost btn-lg" href="https://daymarkbymircho.gumroad.com/l/daymark-sample" rel="noopener"><span class="l-en" lang="en">Try Free Sample</span><span class="l-es" lang="es">Probar la muestra gratis</span></a>
       </div>
       <ul class="trust">
-        <li>30-day money-back guarantee</li>
-        <li>Free updates</li>
-        <li>English &amp; Spanish</li>
+        <li class="l-en" lang="en">30-day money-back guarantee</li><li class="l-es" lang="es">Garantía de devolución de 30 días</li>
+        <li class="l-en" lang="en">Free updates</li><li class="l-es" lang="es">Actualizaciones gratis</li>
+        <li class="l-en" lang="en">English &amp; Spanish</li><li class="l-es" lang="es">Inglés y español</li>
       </ul>
     </div>
     <figure class="video-frame">
-      <video controls playsinline preload="metadata" poster="assets/hero-poster.jpg" aria-label="Daymark promo video">
+      <video controls playsinline preload="metadata" poster="assets/hero-poster.jpg" aria-label="Daymark promo video" data-es-aria-label="Video promocional de Daymark">
         <source src="assets/daymark-hero.mp4?v=3" type="video/mp4">
-        Your browser can't play this video. <a href="assets/daymark-hero.mp4?v=3">Download it here.</a>
+        <div class="l-en" lang="en">Your browser can't play this video. <a href="assets/daymark-hero.mp4?v=3">Download it here.</a></div><div class="l-es" lang="es">Tu navegador no puede reproducir este video. <a href="assets/daymark-hero.mp4?v=3">Descárgalo aquí.</a></div>
       </video>
     </figure>
   </div>
@@ -64,58 +93,58 @@
 
 <section class="band-paper" id="layouts">
   <div class="wrap">
-    <p class="kicker">Layouts</p>
-    <h2>Every view, from the exact same file.</h2>
-    <p class="sub">Tap a calendar to zoom in. Use the dots or swipe to flip through more layouts.</p>
+    <p class="l-en kicker" lang="en">Layouts</p><p class="l-es kicker" lang="es">Diseños</p>
+    <h2 class="l-en" lang="en">Every view, from the exact same file.</h2><h2 class="l-es" lang="es">Todas las vistas, desde el mismo archivo.</h2>
+    <p class="l-en sub" lang="en">Tap a calendar to zoom in. Use the dots or swipe to flip through more layouts.</p><p class="l-es sub" lang="es">Toca un calendario para ampliarlo. Usa los puntos o desliza para ver más diseños.</p>
     <div class="showcase">
-      <div class="card shot carousel" data-carousel role="group" aria-roledescription="carousel" aria-label="Full Year, 6-Month and 4-Month layouts">
+      <div class="card shot carousel" data-carousel role="group" aria-roledescription="carousel" data-es-aria-roledescription="carrusel" aria-label="Full Year, 6-Month and 4-Month layouts" data-es-aria-label="Diseños de año completo, 6 meses y 4 meses">
       <div class="car-view">
-        <div class="car-track" tabindex="0" aria-label="Calendar layouts. Swipe or use the arrow keys.">
-        <button type="button" class="car-slide" data-zoom="assets/04-year-full.png?v=4" data-cap="Full Year layout · Maple Grove Elementary" aria-label="Full Year layout, 1 of 3. Open full size." >
-          <img src="assets/04-year-full.png?v=4" alt="Daymark full-year calendar for a school, with color-coded circles, stars and a color key" width="3642" height="2814" loading="lazy" decoding="async" draggable="false">
+        <div class="car-track" tabindex="0" aria-label="Calendar layouts. Swipe or use the arrow keys." data-es-aria-label="Diseños de calendario. Desliza o usa las flechas del teclado.">
+        <button type="button" class="car-slide" data-zoom="assets/04-year-full.png?v=4" data-cap="Full Year layout · Maple Grove Elementary" data-cap-es="Diseño de año completo · Maple Grove Elementary" aria-label="Full Year layout, 1 of 3. Open full size." data-es-aria-label="Diseño de año completo, 1 de 3. Abrir en tamaño completo." >
+          <img src="assets/04-year-full.png?v=4" alt="Daymark full-year calendar for a school, with color-coded circles, stars and a color key" data-es-alt="Calendario de año completo de Daymark para una escuela, con círculos de colores, estrellas y una clave de color" width="3642" height="2814" loading="lazy" decoding="async" draggable="false">
         </button>
-        <button type="button" class="car-slide" data-zoom="assets/05-six-month.png?v=4" data-cap="6-Month layout · Faith Academy" aria-label="6-Month layout, 2 of 3. Open full size." tabindex="-1" aria-hidden="true">
-          <img src="assets/05-six-month.png?v=4" alt="Daymark 6-month calendar with navy and gold branding, filled blocks and star marks" width="3642" height="2814" loading="lazy" decoding="async" draggable="false">
+        <button type="button" class="car-slide" data-zoom="assets/05-six-month.png?v=4" data-cap="6-Month layout · Faith Academy" data-cap-es="Diseño de 6 meses · Faith Academy" aria-label="6-Month layout, 2 of 3. Open full size." data-es-aria-label="Diseño de 6 meses, 2 de 3. Abrir en tamaño completo." tabindex="-1" aria-hidden="true">
+          <img src="assets/05-six-month.png?v=4" alt="Daymark 6-month calendar with navy and gold branding, filled blocks and star marks" data-es-alt="Calendario de 6 meses de Daymark con colores azul marino y dorado, bloques rellenos y estrellas" width="3642" height="2814" loading="lazy" decoding="async" draggable="false">
         </button>
-        <button type="button" class="car-slide" data-zoom="assets/06-four-month.png?v=4" data-cap="4-Month layout · Lakeside Camp" aria-label="4-Month layout, 3 of 3. Open full size." tabindex="-1" aria-hidden="true">
-          <img src="assets/06-four-month.png?v=4" alt="Daymark 4-month calendar with terracotta and slate branding, rings, stars and weekend shading" width="3642" height="2814" loading="lazy" decoding="async" draggable="false">
+        <button type="button" class="car-slide" data-zoom="assets/06-four-month.png?v=4" data-cap="4-Month layout · Lakeside Camp" data-cap-es="Diseño de 4 meses · Lakeside Camp" aria-label="4-Month layout, 3 of 3. Open full size." data-es-aria-label="Diseño de 4 meses, 3 de 3. Abrir en tamaño completo." tabindex="-1" aria-hidden="true">
+          <img src="assets/06-four-month.png?v=4" alt="Daymark 4-month calendar with terracotta and slate branding, rings, stars and weekend shading" data-es-alt="Calendario de 4 meses de Daymark con colores terracota y gris pizarra, círculos, estrellas y fines de semana sombreados" width="3642" height="2814" loading="lazy" decoding="async" draggable="false">
         </button>
         </div>
-        <button type="button" class="car-arrow prev" aria-label="Previous layout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <button type="button" class="car-arrow next" aria-label="Next layout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button type="button" class="car-arrow prev" aria-label="Previous layout" data-es-aria-label="Diseño anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="car-arrow next" aria-label="Next layout" data-es-aria-label="Diseño siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
-      <div class="car-dots" role="tablist" aria-label="Choose a layout">
-        <span class="car-pill" aria-live="polite">Full Year</span>
-        <button type="button" class="car-dot on" role="tab" aria-selected="true" aria-label="Show Full Year" data-i="0"><span></span></button>
-        <button type="button" class="car-dot" role="tab" aria-selected="false" aria-label="Show 6-Month" data-i="1"><span></span></button>
-        <button type="button" class="car-dot" role="tab" aria-selected="false" aria-label="Show 4-Month" data-i="2"><span></span></button>
+      <div class="car-dots" role="tablist" aria-label="Choose a layout" data-es-aria-label="Elegir un diseño">
+        <span class="car-pill" aria-live="polite"><span class="l-en" lang="en">Full Year</span><span class="l-es" lang="es">Año completo</span></span>
+        <button type="button" class="car-dot on" role="tab" aria-selected="true" aria-label="Show Full Year" data-en-aria-label="Show Full Year" data-es-aria-label="Mostrar año completo" data-i="0"><span></span></button>
+        <button type="button" class="car-dot" role="tab" aria-selected="false" aria-label="Show 6-Month" data-en-aria-label="Show 6-Month" data-es-aria-label="Mostrar 6 meses" data-i="1"><span></span></button>
+        <button type="button" class="car-dot" role="tab" aria-selected="false" aria-label="Show 4-Month" data-en-aria-label="Show 4-Month" data-es-aria-label="Mostrar 4 meses" data-i="2"><span></span></button>
       </div>
-      <p class="shot-cap"><b>Full Year, 6-Month &amp; 4-Month</b> layouts</p>
+      <p class="l-en shot-cap" lang="en"><b>Full Year, 6-Month &amp; 4-Month</b> layouts</p><p class="l-es shot-cap" lang="es">Diseños de <b>año completo, 6 meses y 4 meses</b></p>
       </div>
-      <div class="card shot carousel" data-carousel role="group" aria-roledescription="carousel" aria-label="Single Month and Week views">
+      <div class="card shot carousel" data-carousel role="group" aria-roledescription="carousel" data-es-aria-roledescription="carrusel" aria-label="Single Month and Week views" data-es-aria-label="Vistas de un mes y de semana">
       <div class="car-view">
-        <div class="car-track" tabindex="0" aria-label="Calendar views. Swipe or use the arrow keys.">
-        <button type="button" class="car-slide" data-zoom="assets/07-single-month.png?v=3" data-cap="Single Month view · Riverside Community Center" aria-label="Single Month layout, 1 of 2. Open full size." >
-          <img src="assets/07-single-month.png?v=3" alt="Daymark single-month calendar with event names, times, stars, notes and a color key" width="3642" height="2814" loading="lazy" decoding="async" draggable="false">
+        <div class="car-track" tabindex="0" aria-label="Calendar views. Swipe or use the arrow keys." data-es-aria-label="Vistas de calendario. Desliza o usa las flechas del teclado.">
+        <button type="button" class="car-slide" data-zoom="assets/07-single-month.png?v=3" data-cap="Single Month view · Riverside Community Center" data-cap-es="Vista de un mes · Riverside Community Center" aria-label="Single Month layout, 1 of 2. Open full size." data-es-aria-label="Diseño de un mes, 1 de 2. Abrir en tamaño completo." >
+          <img src="assets/07-single-month.png?v=3" alt="Daymark single-month calendar with event names, times, stars, notes and a color key" data-es-alt="Calendario de un mes de Daymark con nombres de eventos, horarios, estrellas, notas y una clave de color" width="3642" height="2814" loading="lazy" decoding="async" draggable="false">
         </button>
-        <button type="button" class="car-slide" data-zoom="assets/08-week.png?v=3" data-cap="Week view · Harbor Performing Arts" aria-label="Week layout, 2 of 2. Open full size." tabindex="-1" aria-hidden="true">
-          <img src="assets/08-week.png?v=3" alt="Daymark week schedule with color-coded timed and all-day events" width="3642" height="2814" loading="lazy" decoding="async" draggable="false">
+        <button type="button" class="car-slide" data-zoom="assets/08-week.png?v=3" data-cap="Week view · Harbor Performing Arts" data-cap-es="Vista de semana · Harbor Performing Arts" aria-label="Week layout, 2 of 2. Open full size." data-es-aria-label="Diseño de semana, 2 de 2. Abrir en tamaño completo." tabindex="-1" aria-hidden="true">
+          <img src="assets/08-week.png?v=3" alt="Daymark week schedule with color-coded timed and all-day events" data-es-alt="Horario semanal de Daymark con eventos con horario y de todo el día en distintos colores" width="3642" height="2814" loading="lazy" decoding="async" draggable="false">
         </button>
         </div>
-        <button type="button" class="car-arrow prev" aria-label="Previous view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <button type="button" class="car-arrow next" aria-label="Next view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button type="button" class="car-arrow prev" aria-label="Previous view" data-es-aria-label="Vista anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="car-arrow next" aria-label="Next view" data-es-aria-label="Vista siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
-      <div class="car-dots" role="tablist" aria-label="Choose a view">
-        <span class="car-pill" aria-live="polite">Single Month</span>
-        <button type="button" class="car-dot on" role="tab" aria-selected="true" aria-label="Show Single Month" data-i="0"><span></span></button>
-        <button type="button" class="car-dot" role="tab" aria-selected="false" aria-label="Show Week" data-i="1"><span></span></button>
+      <div class="car-dots" role="tablist" aria-label="Choose a view" data-es-aria-label="Elegir una vista">
+        <span class="car-pill" aria-live="polite"><span class="l-en" lang="en">Single Month</span><span class="l-es" lang="es">Un mes</span></span>
+        <button type="button" class="car-dot on" role="tab" aria-selected="true" aria-label="Show Single Month" data-en-aria-label="Show Single Month" data-es-aria-label="Mostrar un mes" data-i="0"><span></span></button>
+        <button type="button" class="car-dot" role="tab" aria-selected="false" aria-label="Show Week" data-en-aria-label="Show Week" data-es-aria-label="Mostrar semana" data-i="1"><span></span></button>
       </div>
-      <p class="shot-cap"><b>Single Month &amp; Week</b> views</p>
+      <p class="l-en shot-cap" lang="en"><b>Single Month &amp; Week</b> views</p><p class="l-es shot-cap" lang="es">Vistas de <b>un mes y semana</b></p>
       </div>
-      <button class="card shot shot-flat" data-zoom="assets/03-brand-colors-clean.png?v=2" data-cap="Custom logos, brand colors &amp; Color Key">
-        <span class="shot-img"><img src="assets/03-brand-colors-clean.png?v=2" alt="Daymark calendar with a custom logo, brand colors and automatic Color Key" width="3642" height="2814" loading="lazy"></span>
+      <button class="card shot shot-flat" data-zoom="assets/03-brand-colors-clean.png?v=2" data-cap="Custom logos, brand colors &amp; Color Key" data-cap-es="Logos personalizados, colores de marca y clave de color">
+        <span class="shot-img"><img src="assets/03-brand-colors-clean.png?v=2" alt="Daymark calendar with a custom logo, brand colors and automatic Color Key" data-es-alt="Calendario de Daymark con un logo personalizado, colores de marca y clave de color automática" width="3642" height="2814" loading="lazy"></span>
         <span class="car-gap" aria-hidden="true"></span>
-        <span class="shot-cap"><b>Custom logos, brand colors</b> &amp; Color Key</span>
+        <span class="l-en shot-cap" lang="en"><b>Custom logos, brand colors</b> &amp; Color Key</span><span class="l-es shot-cap" lang="es"><b>Logos personalizados, colores de marca</b> y clave de color</span>
       </button>
     </div>
   </div>
@@ -123,109 +152,111 @@
 
 <section class="band-dark" id="what-you-get">
   <div class="wrap">
-    <p class="kicker kicker-o">What You Get</p>
-    <h2>Ready for the wall — or any screen.</h2>
+    <p class="l-en kicker kicker-o" lang="en">What You Get</p><p class="l-es kicker kicker-o" lang="es">Qué incluye</p>
+    <h2 class="l-en" lang="en">Ready for the wall — or any screen.</h2><h2 class="l-es" lang="es">Listo para la pared o para cualquier pantalla.</h2>
     <div class="features">
-      <article><span class="ico">1</span><div class="feature-body"><h3>5 layouts</h3><p>Year, 6-Month, 4-Month, Month &amp; Week.</p></div></article>
-      <article><span class="ico">2</span><div class="feature-body"><h3>Custom logo &amp; brand colors</h3><p>Make every sheet look like your organization.</p></div></article>
-      <article><span class="ico">3</span><div class="feature-body"><h3>Automatic Color Key</h3><p>Your event colors explain themselves on the page.</p></div></article>
-      <article><span class="ico">4</span><div class="feature-body"><h3>English &amp; Spanish</h3><p>Switch languages for your whole congregation or class.</p></div></article>
-      <article><span class="ico">5</span><div class="feature-body"><h3>Print it or share it</h3><p>Print for bulletin boards and handouts, or export a crisp PDF for email, newsletters, websites, and phones.</p></div></article>
-      <article><span class="ico">6</span><div class="feature-body"><h3>Free updates + 30-day guarantee</h3><p>No subscription — keep the file forever. 30-day money-back guarantee on the $49 Full File.</p></div></article>
+      <article><span class="ico">1</span><div class="feature-body"><div class="l-en" lang="en"><h3>5 layouts</h3><p>Year, 6-Month, 4-Month, Month &amp; Week.</p></div><div class="l-es" lang="es"><h3>5 diseños</h3><p>Año, 6 meses, 4 meses, mes y semana.</p></div></div></article>
+      <article><span class="ico">2</span><div class="feature-body"><div class="l-en" lang="en"><h3>Custom logo &amp; brand colors</h3><p>Make every sheet look like your organization.</p></div><div class="l-es" lang="es"><h3>Logo y colores de marca personalizados</h3><p>Haz que cada hoja luzca como tu organización.</p></div></div></article>
+      <article><span class="ico">3</span><div class="feature-body"><div class="l-en" lang="en"><h3>Automatic Color Key</h3><p>Your event colors explain themselves on the page.</p></div><div class="l-es" lang="es"><h3>Clave de color automática</h3><p>Los colores de tus eventos se explican solos en la página.</p></div></div></article>
+      <article><span class="ico">4</span><div class="feature-body"><div class="l-en" lang="en"><h3>English &amp; Spanish</h3><p>Switch languages for your whole congregation or class.</p></div><div class="l-es" lang="es"><h3>Inglés y español</h3><p>Cambia de idioma para toda tu congregación o clase.</p></div></div></article>
+      <article><span class="ico">5</span><div class="feature-body"><div class="l-en" lang="en"><h3>Print it or share it</h3><p>Print for bulletin boards and handouts, or export a crisp PDF for email, newsletters, websites, and phones.</p></div><div class="l-es" lang="es"><h3>Imprímelo o compártelo</h3><p>Imprime para tableros de anuncios y volantes, o exporta un PDF nítido para correo, boletines, sitios web y teléfonos.</p></div></div></article>
+      <article><span class="ico">6</span><div class="feature-body"><div class="l-en" lang="en"><h3>Free updates + 30-day guarantee</h3><p>No subscription — keep the file forever. 30-day money-back guarantee on the $49 Full File.</p></div><div class="l-es" lang="es"><h3>Actualizaciones gratis + garantía de 30 días</h3><p>Sin suscripción: el archivo es tuyo para siempre. Garantía de devolución de 30 días en el archivo completo de $49.</p></div></div></article>
     </div>
   </div>
 </section>
 
 <section class="band-paper" id="pricing">
   <div class="wrap">
-    <p class="kicker">Pricing</p>
-    <h2>Start free. Pay once. Or let us do it.</h2>
+    <p class="l-en kicker" lang="en">Pricing</p><p class="l-es kicker" lang="es">Precios</p>
+    <h2 class="l-en" lang="en">Start free. Pay once. Or let us do it.</h2><h2 class="l-es" lang="es">Empieza gratis. Paga una sola vez. O deja que lo hagamos por ti.</h2>
     <div class="pricing">
       <article class="plan">
-        <h3>Free Sample</h3>
+        <h3 class="l-en" lang="en">Free Sample</h3><h3 class="l-es" lang="es">Muestra gratis</h3>
         <p class="price">$0</p>
-        <p>Edit this month and next in your browser (prints carry a SAMPLE watermark). Upgrade anytime.</p>
-        <a class="btn btn-outline" href="https://daymarkbymircho.gumroad.com/l/daymark-sample" rel="noopener">Try Free Sample</a>
+        <p class="l-en" lang="en">Edit this month and next in your browser (prints carry a SAMPLE watermark). Upgrade anytime.</p><p class="l-es" lang="es">Edita este mes y el siguiente en tu navegador (las impresiones llevan una marca de agua de MUESTRA). Pásate a la versión completa cuando quieras.</p>
+        <a class="btn btn-outline" href="https://daymarkbymircho.gumroad.com/l/daymark-sample" rel="noopener"><span class="l-en" lang="en">Try Free Sample</span><span class="l-es" lang="es">Probar la muestra gratis</span></a>
       </article>
       <article class="plan featured">
-        <span class="badge">Most Popular</span>
-        <h3>Full File</h3>
-        <p class="price">$49 <small>one-time</small></p>
-        <p>Set it up yourself. Add your logo, events, and brand colors, then print for bulletin boards and handouts or share the PDF by email, website, or phone. Keep the file forever — nothing to renew. Free updates + 30-day money-back guarantee.</p>
-        <a class="btn btn-orange" href="https://daymarkbymircho.gumroad.com/l/Daymark" rel="noopener">Get Full File — $49</a>
+        <span class="l-en badge" lang="en">Most Popular</span><span class="l-es badge" lang="es">Más popular</span>
+        <h3 class="l-en" lang="en">Full File</h3><h3 class="l-es" lang="es">Archivo completo</h3>
+        <p class="l-en price" lang="en">$49 <small>one-time</small></p><p class="l-es price" lang="es">$49 <small>pago único</small></p>
+        <p class="l-en" lang="en">Set it up yourself. Add your logo, events, and brand colors, then print for bulletin boards and handouts or share the PDF by email, website, or phone. Keep the file forever — nothing to renew. Free updates + 30-day money-back guarantee.</p><p class="l-es" lang="es">Configúralo tú mismo. Agrega tu logo, tus eventos y los colores de tu marca; luego imprime para tableros de anuncios y volantes o comparte el PDF por correo, sitio web o teléfono. El archivo es tuyo para siempre: no hay nada que renovar. Actualizaciones gratis + garantía de devolución de 30 días.</p>
+        <a class="btn btn-orange" href="https://daymarkbymircho.gumroad.com/l/Daymark" rel="noopener"><span class="l-en" lang="en">Get Full File — $49</span><span class="l-es" lang="es">Obtener el archivo completo — $49</span></a>
       </article>
       <article class="plan">
-        <h3>Done-For-You Setup</h3>
+        <h3 class="l-en" lang="en">Done-For-You Setup</h3><h3 class="l-es" lang="es">Configuración hecha por nosotros</h3>
         <p class="price">$29 <small>/</small> $79 <small>/</small> $149</p>
-        <p>We place your logo, match your colors, check the dates with you, and send your calendar ready for print and digital sharing.</p>
+        <p class="l-en" lang="en">We place your logo, match your colors, check the dates with you, and send your calendar ready for print and digital sharing.</p><p class="l-es" lang="es">Colocamos tu logo, igualamos tus colores, revisamos las fechas contigo y te enviamos tu calendario listo para imprimir y compartir en digital.</p>
         <ul class="tiers">
-          <li><b>$29</b> One month built for you (PDF)</li>
-          <li><b>$79</b> 4 months built for you + full Daymark file &amp; PDF</li>
-          <li><b>$149</b> Full year built for you + full Daymark file &amp; PDF</li>
+          <li class="l-en" lang="en"><b>$29</b> One month built for you (PDF)</li><li class="l-es" lang="es"><b>$29</b> Un mes preparado para ti (PDF)</li>
+          <li class="l-en" lang="en"><b>$79</b> 4 months built for you + full Daymark file &amp; PDF</li><li class="l-es" lang="es"><b>$79</b> 4 meses preparados para ti + archivo completo de Daymark y PDF</li>
+          <li class="l-en" lang="en"><b>$149</b> Full year built for you + full Daymark file &amp; PDF</li><li class="l-es" lang="es"><b>$149</b> Año completo preparado para ti + archivo completo de Daymark y PDF</li>
         </ul>
-        <a class="btn btn-green" href="mailto:daymarkbymircho@gmail.com?subject=Daymark%20done-for-you%20setup">Email to Get Started</a>
+        <a class="btn btn-green" href="mailto:daymarkbymircho@gmail.com?subject=Daymark%20done-for-you%20setup"><span class="l-en" lang="en">Email to Get Started</span><span class="l-es" lang="es">Escríbenos para empezar</span></a>
       </article>
     </div>
-    <p class="fine">Nothing is owed for done-for-you setup until you approve the proof.</p>
+    <p class="l-en fine" lang="en">Nothing is owed for done-for-you setup until you approve the proof.</p><p class="l-es fine" lang="es">No pagas nada por la configuración hecha por nosotros hasta que apruebes la prueba.</p>
   </div>
 </section>
 
 <section class="band-dark" id="partner">
   <div class="wrap partner-in">
-    <p class="kicker kicker-o">Partners</p>
-    <h2>Partner with Daymark</h2>
-    <p class="partner-lead">Love sharing Daymark with your church, school, or community group? Become a partner and earn a commission every time someone buys through you.</p>
+    <p class="l-en kicker kicker-o" lang="en">Partners</p><p class="l-es kicker kicker-o" lang="es">Socios</p>
+    <h2 class="l-en" lang="en">Partner with Daymark</h2><h2 class="l-es" lang="es">Conviértete en socio de Daymark</h2>
+    <p class="l-en partner-lead" lang="en">Love sharing Daymark with your church, school, or community group? Become a partner and earn a commission every time someone buys through you.</p><p class="l-es partner-lead" lang="es">¿Te encanta compartir Daymark con tu iglesia, escuela o grupo comunitario? Hazte socio y gana una comisión cada vez que alguien compre a través de ti.</p>
     <div class="features partner-points">
-      <article><span class="ico">1</span><div class="feature-body"><h3>Earn 25% per sale*</h3><p>A flat 25% commission on every sale you refer, with no cap.</p></div></article>
-      <article><span class="ico">2</span><div class="feature-body"><h3>Made for group leaders</h3><p>A great fit for church admin group leaders, PTA/PTO organizers, community group leaders, and others like them.</p></div></article>
-      <article><span class="ico">3</span><div class="feature-body"><h3>Simple to join</h3><p>Apply in a couple of minutes through the Gumroad affiliate form, and start sharing once you're approved.</p></div></article>
+      <article><span class="ico">1</span><div class="feature-body"><div class="l-en" lang="en"><h3>Earn 25% per sale*</h3><p>A flat 25% commission on every sale you refer, with no cap.</p></div><div class="l-es" lang="es"><h3>Gana el 25% por venta*</h3><p>Una comisión fija del 25% por cada venta que refieras, sin límite.</p></div></div></article>
+      <article><span class="ico">2</span><div class="feature-body"><div class="l-en" lang="en"><h3>Made for group leaders</h3><p>A great fit for church admin group leaders, PTA/PTO organizers, community group leaders, and others like them.</p></div><div class="l-es" lang="es"><h3>Pensado para líderes de grupo</h3><p>Ideal para líderes de grupos de administración de iglesias, organizadores de PTA/PTO, líderes de grupos comunitarios y otras personas como ellos.</p></div></div></article>
+      <article><span class="ico">3</span><div class="feature-body"><div class="l-en" lang="en"><h3>Simple to join</h3><p>Apply in a couple of minutes through the Gumroad affiliate form, and start sharing once you're approved.</p></div><div class="l-es" lang="es"><h3>Fácil de unirte</h3><p>Envía tu solicitud en un par de minutos con el formulario de afiliados de Gumroad y empieza a compartir cuando te aprueben.</p></div></div></article>
     </div>
     <div class="partner-cta">
-      <a class="btn btn-orange btn-lg" href="https://daymarkbymircho.gumroad.com/affiliates" target="_blank" rel="noopener">Apply to partner</a>
+      <a class="btn btn-orange btn-lg" href="https://daymarkbymircho.gumroad.com/affiliates" target="_blank" rel="noopener"><span class="l-en" lang="en">Apply to partner</span><span class="l-es" lang="es">Solicitar ser socio</span></a>
     </div>
-    <p class="partner-note">Partners and customers can share the code <b>REFER25</b> to give buyers 25% off.</p>
-    <p class="partner-note" style="margin-top:8px;font-size:.85em">*Gumroad fees come out of each commission payout. Commission is based on the price paid after any discount.</p>
+    <p class="l-en partner-note" lang="en">Partners and customers can share the code <b>REFER25</b> to give buyers 25% off.</p><p class="l-es partner-note" lang="es">Los socios y los clientes pueden compartir el código <b>REFER25</b> para ofrecer a los compradores un 25% de descuento.</p>
+    <p class="l-en partner-note" lang="en" style="margin-top:8px;font-size:.85em">*Gumroad fees come out of each commission payout. Commission is based on the price paid after any discount.</p><p class="l-es partner-note" lang="es" style="margin-top:8px;font-size:.85em">*Las comisiones de Gumroad se descuentan de cada pago de comisión. La comisión se calcula sobre el precio pagado después de aplicar cualquier descuento.</p>
   </div>
 </section>
+
 </main>
 
 <footer class="footer" id="contact">
   <div class="wrap foot-in">
     <div>
       <a class="brand brand-foot" href="#top"><img class="brand-mark" src="assets/daymark-mark.png" alt="" width="36" height="36"><span class="brand-text">Daymark <span class="dot">•</span> <em>by Mircho</em></span></a>
-      <p class="muted">We'll make your year!</p>
+      <p class="l-en muted" lang="en">We'll make your year!</p><p class="l-es muted" lang="es">¡Haremos de tu año algo especial!</p>
     </div>
     <div>
-      <h4>Contact</h4>
-      <p>Mircho Plaza, Owner<br>
+      <h4 class="l-en" lang="en">Contact</h4><h4 class="l-es" lang="es">Contacto</h4>
+      <p><span class="l-en" lang="en">Mircho Plaza, Owner</span><span class="l-es" lang="es">Mircho Plaza, propietario</span><br>
       <a href="mailto:daymarkbymircho@gmail.com">daymarkbymircho@gmail.com</a><br>
       <a href="tel:+15057508364">(505) 750-8364</a></p>
     </div>
     <div>
-      <h4>Refunds</h4>
-      <p>30-day no-questions-asked money-back guarantee on the $49 Full File.</p>
+      <h4 class="l-en" lang="en">Refunds</h4><h4 class="l-es" lang="es">Reembolsos</h4>
+      <p class="l-en" lang="en">30-day no-questions-asked money-back guarantee on the $49 Full File.</p><p class="l-es" lang="es">Garantía de devolución de dinero de 30 días, sin preguntas, en el archivo completo de $49.</p>
     </div>
     <div>
-      <h4>Legal</h4>
-      <p><a href="#partner">Partner</a><br>
-      <a href="terms.html" rel="noopener">Terms</a><br>
-      <a href="privacy.html" rel="noopener">Privacy</a></p>
+      <h4 class="l-en" lang="en">Legal</h4><h4 class="l-es" lang="es">Legal</h4>
+      <p><a href="#partner"><span class="l-en" lang="en">Partner</span><span class="l-es" lang="es">Socios</span></a><br>
+      <a href="terms.html" rel="noopener"><span class="l-en" lang="en">Terms</span><span class="l-es" lang="es">Términos</span></a><br>
+      <a href="privacy.html" rel="noopener"><span class="l-en" lang="en">Privacy</span><span class="l-es" lang="es">Privacidad</span></a></p>
     </div>
   </div>
   <p class="copy">© 2026 Daymark by Mircho</p>
 </footer>
 
 <div class="mobile-cta" id="mobile-cta" aria-hidden="true">
-  <a class="btn btn-ghost-dark" href="https://daymarkbymircho.gumroad.com/l/daymark-sample" rel="noopener" tabindex="-1">Try Free Sample</a>
-  <a class="btn btn-orange" href="https://daymarkbymircho.gumroad.com/l/Daymark" rel="noopener" tabindex="-1">Get Full File — $49</a>
+  <a class="btn btn-ghost-dark" href="https://daymarkbymircho.gumroad.com/l/daymark-sample" rel="noopener" tabindex="-1"><span class="l-en" lang="en">Try Free Sample</span><span class="l-es" lang="es">Probar la muestra gratis</span></a>
+  <a class="btn btn-orange" href="https://daymarkbymircho.gumroad.com/l/Daymark" rel="noopener" tabindex="-1"><span class="l-en" lang="en">Get Full File — $49</span><span class="l-es" lang="es">Obtener el archivo completo — $49</span></a>
 </div>
 
-<dialog id="lightbox" aria-label="Calendar preview">
-  <button class="lb-close" aria-label="Close preview">×</button>
+<dialog id="lightbox" aria-label="Calendar preview" data-es-aria-label="Vista previa del calendario">
+  <button class="lb-close" aria-label="Close preview" data-es-aria-label="Cerrar vista previa">×</button>
   <div id="lb-stage"></div>
   <p id="lb-cap"></p>
 </dialog>
 
-<script src="main.js?v=3"></script>
+<script src="lang.js?v=1"></script>
+<script src="main.js?v=4"></script>
 </body>
 </html>

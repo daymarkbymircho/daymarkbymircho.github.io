@@ -13,7 +13,32 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=3">
+<script>
+/* Language, decided before first paint: ?lang= in the URL, then the saved choice, then the browser language. */
+(function(){
+  var KEY='daymark-site-lang', lang=null, q=null;
+  function ok(v){return v==='en'||v==='es';}
+  try{ q=(new URLSearchParams(location.search).get('lang')||'').toLowerCase(); }catch(e){}
+  if(ok(q)){ lang=q; try{ localStorage.setItem(KEY,lang); }catch(e){} }
+  if(!lang){ try{ var s=localStorage.getItem(KEY); if(ok(s)) lang=s; }catch(e){} }
+  if(!lang){
+    var list=[];
+    try{
+      if(navigator.languages&&navigator.languages.length) list=Array.prototype.slice.call(navigator.languages);
+      else if(navigator.language) list=[navigator.language];
+    }catch(e){}
+    lang='en';
+    for(var i=0;i<list.length;i++){
+      if(typeof list[i]!=='string') continue;
+      var v=list[i].toLowerCase();
+      if(v.indexOf('es')===0){ lang='es'; break; }
+      if(v.indexOf('en')===0){ lang='en'; break; }
+    }
+  }
+  document.documentElement.lang=lang;
+})();
+</script>
+<link rel="stylesheet" href="styles.css?v=6">
 <style>
 /* Terms page only (kept inline so styles.css is unchanged) */
 .legal-hero{background:radial-gradient(900px 420px at 85% -20%,rgba(237,90,11,.18),transparent 60%),var(--char2);color:#fff;padding:56px 0 60px}
@@ -41,78 +66,82 @@
 
 <header class="nav" id="top">
   <div class="nav-in">
-    <a class="brand" href="index.html" aria-label="Daymark by Mircho — home">
+    <a class="brand" href="index.html" aria-label="Daymark by Mircho — home" data-es-aria-label="Daymark by Mircho — inicio">
       <img class="brand-mark" src="assets/daymark-mark.png" alt="" width="36" height="36">
       <span class="brand-text">Daymark <span class="dot">•</span> <em>by Mircho</em></span>
     </a>
-    <nav class="links" aria-label="Page sections">
-      <a href="index.html#layouts">Layouts</a>
-      <a href="index.html#what-you-get">What You Get</a>
-      <a href="index.html#pricing">Pricing</a>
-      <a href="index.html#contact">Contact</a>
+    <nav class="links" aria-label="Page sections" data-es-aria-label="Secciones de la página">
+      <a href="index.html#layouts"><span class="l-en" lang="en">Layouts</span><span class="l-es" lang="es">Diseños</span></a>
+      <a href="index.html#what-you-get"><span class="l-en" lang="en">What You Get</span><span class="l-es" lang="es">Qué incluye</span></a>
+      <a href="index.html#pricing"><span class="l-en" lang="en">Pricing</span><span class="l-es" lang="es">Precios</span></a>
+      <a href="index.html#contact"><span class="l-en" lang="en">Contact</span><span class="l-es" lang="es">Contacto</span></a>
     </nav>
-    <a class="btn btn-orange btn-sm nav-cta" href="https://daymarkbymircho.gumroad.com/l/Daymark" rel="noopener">Get Full File — $49</a>
-    <a class="nav-pricing" href="index.html#pricing">Pricing</a>
+    <a class="btn btn-orange btn-sm nav-cta" href="https://daymarkbymircho.gumroad.com/l/Daymark" rel="noopener"><span class="l-en" lang="en">Get Full File — $49</span><span class="l-es cta-long" lang="es">Obtener el archivo completo — $49</span><span class="l-es cta-short" lang="es">Archivo completo — $49</span></a>
+    <div class="lang-switch" role="group" aria-label="Language / Idioma">
+      <button type="button" data-set-lang="en" lang="en" aria-pressed="true" aria-label="English">EN</button>
+      <button type="button" data-set-lang="es" lang="es" aria-pressed="false" aria-label="Español">ES</button>
+    </div>
+    <a class="nav-pricing" href="index.html#pricing"><span class="l-en" lang="en">Pricing</span><span class="l-es" lang="es">Precios</span></a>
   </div>
 </header>
 
 <main>
 <section class="legal-hero">
   <div class="wrap">
-    <p class="kicker">Legal</p>
-    <h1>Terms &amp; Conditions</h1>
-    <p class="legal-updated">Last updated: December 30, 2026</p>
+    <p class="l-en kicker" lang="en">Legal</p><p class="l-es kicker" lang="es">Legal</p>
+    <h1 class="l-en" lang="en">Terms &amp; Conditions</h1><h1 class="l-es" lang="es">Términos y condiciones</h1>
+    <p class="l-en legal-updated" lang="en">Last updated: December 30, 2026</p><p class="l-es legal-updated" lang="es">Última actualización: 30 de diciembre de 2026</p>
   </div>
 </section>
 <div class="legal">
   <div class="wrap">
   <article class="legal-doc">
-    <p class="back"><a href="index.html">&larr; Back to Daymark home</a></p>
-    <p class="intro">These terms are between you and Mircho Plaza, owner of Daymark.</p>
+    <p class="l-en back" lang="en"><a href="index.html">&larr; Back to Daymark home</a></p><p class="l-es back" lang="es"><a href="index.html">&larr; Volver al inicio de Daymark</a></p>
+    <p class="l-en intro" lang="en">These terms are between you and Mircho Plaza, owner of Daymark.</p><p class="l-es intro" lang="es">Estos términos son entre tú y Mircho Plaza, propietario de Daymark.</p>
     <section id="product">
-      <h2>The product</h2>
-      <p>Daymark is one HTML file. You open it in a browser. There is no account and nothing to install. You can make a full year, 6 months, 4 months, a single month, or a full week on one page. You can also save a PDF from the file.</p>
-      <p>The Daymark file is $49. You keep the file. Nothing to renew.</p>
-      <p>The Daymark sample is free. It is a limited preview (this month and next editable, SAMPLE watermark on prints), and no payment or refund applies.</p>
-      <p>Done-for-you setup is $29 for one month (print-ready PDF only), $79 for 4 months (a season or semester, including the editable Daymark file and print-ready calendar), or $149 for a full year (including the editable Daymark file and 12-month print-ready calendar). Mircho Plaza places your logo, checks the dates with you, and sends the finished calendar. It is paid before the final file is sent.</p>
+      <h2 class="l-en" lang="en">The product</h2><h2 class="l-es" lang="es">El producto</h2>
+      <p class="l-en" lang="en">Daymark is one HTML file. You open it in a browser. There is no account and nothing to install. You can make a full year, 6 months, 4 months, a single month, or a full week on one page. You can also save a PDF from the file.</p><p class="l-es" lang="es">Daymark es un solo archivo HTML. Lo abres en un navegador. No hay cuenta ni nada que instalar. Puedes hacer un año completo, 6 meses, 4 meses, un solo mes o una semana completa en una página. También puedes guardar un PDF desde el archivo.</p>
+      <p class="l-en" lang="en">The Daymark file is $49. You keep the file. Nothing to renew.</p><p class="l-es" lang="es">El archivo de Daymark cuesta $49. El archivo es tuyo. No hay nada que renovar.</p>
+      <p class="l-en" lang="en">The Daymark sample is free. It is a limited preview (this month and next editable, SAMPLE watermark on prints), and no payment or refund applies.</p><p class="l-es" lang="es">La muestra de Daymark es gratis. Es una vista previa limitada (puedes editar este mes y el siguiente, y las impresiones llevan la marca de agua MUESTRA), y no aplica ningún pago ni reembolso.</p>
+      <p class="l-en" lang="en">Done-for-you setup is $29 for one month (print-ready PDF only), $79 for 4 months (a season or semester, including the editable Daymark file and print-ready calendar), or $149 for a full year (including the editable Daymark file and 12-month print-ready calendar). Mircho Plaza places your logo, checks the dates with you, and sends the finished calendar. It is paid before the final file is sent.</p><p class="l-es" lang="es">La configuración hecha por nosotros cuesta $29 por un mes (solo el PDF listo para imprimir), $79 por 4 meses (una temporada o un semestre, incluido el archivo editable de Daymark y el calendario listo para imprimir) o $149 por un año completo (incluido el archivo editable de Daymark y el calendario de 12 meses listo para imprimir). Mircho Plaza coloca tu logo, revisa las fechas contigo y te envía el calendario terminado. Se paga antes de enviar el archivo final.</p>
     </section>
     <section id="license">
-      <h2>License</h2>
-      <p>You may use your copy to make calendars for yourself or your organization. You may print them and display them.</p>
-      <p>You may share the Daymark file within your own organization. You may not resell, rent, or sublicense the file, or redistribute or give it to people outside your organization, and you may not present it as your own product.</p>
-      <p>Daymark checks your license key with Gumroad when you unlock it, during the 30-day refund window, and then about once a month. Only the key is sent, and it&#8217;s remembered on your device. Daymark works offline. Only a refunded, charged-back, disputed, or disabled key returns the app to Sample mode. If you clear your browser data, enter the key again; this counts as an activation.</p>
+      <h2 class="l-en" lang="en">License</h2><h2 class="l-es" lang="es">Licencia</h2>
+      <p class="l-en" lang="en">You may use your copy to make calendars for yourself or your organization. You may print them and display them.</p><p class="l-es" lang="es">Puedes usar tu copia para hacer calendarios para ti o para tu organización. Puedes imprimirlos y exhibirlos.</p>
+      <p class="l-en" lang="en">You may share the Daymark file within your own organization. You may not resell, rent, or sublicense the file, or redistribute or give it to people outside your organization, and you may not present it as your own product.</p><p class="l-es" lang="es">Puedes compartir el archivo de Daymark dentro de tu propia organización. No puedes revender, alquilar ni sublicenciar el archivo, ni redistribuirlo o dárselo a personas ajenas a tu organización, y no puedes presentarlo como tu propio producto.</p>
+      <p class="l-en" lang="en">Daymark checks your license key with Gumroad when you unlock it, during the 30-day refund window, and then about once a month. Only the key is sent, and it&#8217;s remembered on your device. Daymark works offline. Only a refunded, charged-back, disputed, or disabled key returns the app to Sample mode. If you clear your browser data, enter the key again; this counts as an activation.</p><p class="l-es" lang="es">Daymark comprueba tu clave de licencia con Gumroad cuando lo desbloqueas, durante los 30 días del plazo de reembolso y luego aproximadamente una vez al mes. Solo se envía la clave, y se recuerda en tu dispositivo. Daymark funciona sin conexión. La aplicación vuelve al modo muestra solo si la clave fue reembolsada, tuvo un contracargo o una disputa, o fue desactivada. Si borras los datos de tu navegador, introduce la clave de nuevo; esto cuenta como una activación.</p>
     </section>
     <section id="dates">
-      <h2>Dates</h2>
-      <p>You are responsible for the dates on your calendar. A setup includes a check against the dates you provide. Confirm school, church, or office dates before you print.</p>
+      <h2 class="l-en" lang="en">Dates</h2><h2 class="l-es" lang="es">Fechas</h2>
+      <p class="l-en" lang="en">You are responsible for the dates on your calendar. A setup includes a check against the dates you provide. Confirm school, church, or office dates before you print.</p><p class="l-es" lang="es">Tú eres responsable de las fechas de tu calendario. Una configuración incluye una revisión de las fechas que nos das. Confirma las fechas de la escuela, la iglesia o la oficina antes de imprimir.</p>
     </section>
     <section id="refunds">
-      <h2>Refunds</h2>
-      <p>Full refund within 30 days of purchase, no questions asked. Email <a href="mailto:daymarkbymircho@gmail.com">daymarkbymircho@gmail.com</a> or request it through your Gumroad receipt.</p>
-      <p>Offline unlock codes (for using Daymark with no internet connection) are issued on request and are non-refundable.</p>
-      <p>Nothing is owed for done-for-you setup ($29, $79, or $149) until you approve the proof. If the delivered file does not open, email within 14 days for a fix or a refund.</p>
-      <p>Once a print-ready file that opens is delivered, that sale is final.</p>
-      <p>The $49 file is sold through Gumroad, the merchant of record. Gumroad charges the card, handles the sales tax, and delivers the download. A refund of that file is issued through Gumroad. Done-for-you setup ($29, $79, or $149) is not sold on Gumroad. It is arranged by email and paid through PayPal before the final file is sent.</p>
+      <h2 class="l-en" lang="en">Refunds</h2><h2 class="l-es" lang="es">Reembolsos</h2>
+      <p class="l-en" lang="en">Full refund within 30 days of purchase, no questions asked. Email <a href="mailto:daymarkbymircho@gmail.com">daymarkbymircho@gmail.com</a> or request it through your Gumroad receipt.</p><p class="l-es" lang="es">Reembolso completo dentro de los 30 días posteriores a la compra, sin preguntas. Escribe a <a href="mailto:daymarkbymircho@gmail.com">daymarkbymircho@gmail.com</a> o solicítalo desde tu recibo de Gumroad.</p>
+      <p class="l-en" lang="en">Offline unlock codes (for using Daymark with no internet connection) are issued on request and are non-refundable.</p><p class="l-es" lang="es">Los códigos de desbloqueo sin conexión (para usar Daymark sin internet) se emiten a solicitud y no son reembolsables.</p>
+      <p class="l-en" lang="en">Nothing is owed for done-for-you setup ($29, $79, or $149) until you approve the proof. If the delivered file does not open, email within 14 days for a fix or a refund.</p><p class="l-es" lang="es">No pagas nada por la configuración hecha por nosotros ($29, $79 o $149) hasta que apruebes la prueba. Si el archivo entregado no abre, escríbenos dentro de 14 días para corregirlo o recibir un reembolso.</p>
+      <p class="l-en" lang="en">Once a print-ready file that opens is delivered, that sale is final.</p><p class="l-es" lang="es">Una vez entregado un archivo listo para imprimir que abre correctamente, esa venta es definitiva.</p>
+      <p class="l-en" lang="en">The $49 file is sold through Gumroad, the merchant of record. Gumroad charges the card, handles the sales tax, and delivers the download. A refund of that file is issued through Gumroad. Done-for-you setup ($29, $79, or $149) is not sold on Gumroad. It is arranged by email and paid through PayPal before the final file is sent.</p><p class="l-es" lang="es">El archivo de $49 se vende a través de Gumroad, el comerciante registrado. Gumroad cobra la tarjeta, se encarga del impuesto sobre las ventas y entrega la descarga. El reembolso de ese archivo se hace a través de Gumroad. La configuración hecha por nosotros ($29, $79 o $149) no se vende en Gumroad. Se coordina por correo y se paga a través de PayPal antes de enviar el archivo final.</p>
     </section>
     <section id="delivery">
-      <h2>Delivery</h2>
-      <p>The $49 file is delivered as a download after payment. Done-for-you setup is delivered by email after you approve the proof and pay.</p>
+      <h2 class="l-en" lang="en">Delivery</h2><h2 class="l-es" lang="es">Entrega</h2>
+      <p class="l-en" lang="en">The $49 file is delivered as a download after payment. Done-for-you setup is delivered by email after you approve the proof and pay.</p><p class="l-es" lang="es">El archivo de $49 se entrega como descarga después del pago. La configuración hecha por nosotros se entrega por correo después de que apruebes la prueba y pagues.</p>
     </section>
     <section id="the-file">
-      <h2>The file</h2>
-      <p>Daymark is provided as a working file. Full refund within 30 days of purchase, no questions asked. Email <a href="mailto:daymarkbymircho@gmail.com">daymarkbymircho@gmail.com</a> or request it through your Gumroad receipt. Daymark is not liable for lost profits, reprint costs, or dates that were wrong in the source you provided.</p>
+      <h2 class="l-en" lang="en">The file</h2><h2 class="l-es" lang="es">El archivo</h2>
+      <p class="l-en" lang="en">Daymark is provided as a working file. Full refund within 30 days of purchase, no questions asked. Email <a href="mailto:daymarkbymircho@gmail.com">daymarkbymircho@gmail.com</a> or request it through your Gumroad receipt. Daymark is not liable for lost profits, reprint costs, or dates that were wrong in the source you provided.</p><p class="l-es" lang="es">Daymark se proporciona como un archivo que funciona. Reembolso completo dentro de los 30 días posteriores a la compra, sin preguntas. Escribe a <a href="mailto:daymarkbymircho@gmail.com">daymarkbymircho@gmail.com</a> o solicítalo desde tu recibo de Gumroad. Daymark no es responsable de ganancias perdidas, costos de reimpresión ni fechas que estuvieran mal en la fuente que proporcionaste.</p>
     </section>
     <section id="changes">
-      <h2>Changes</h2>
-      <p>These terms can be updated on this page. The terms in effect on the day you pay are the ones that apply to that order.</p>
+      <h2 class="l-en" lang="en">Changes</h2><h2 class="l-es" lang="es">Cambios</h2>
+      <p class="l-en" lang="en">These terms can be updated on this page. The terms in effect on the day you pay are the ones that apply to that order.</p><p class="l-es" lang="es">Estos términos pueden actualizarse en esta página. Los términos vigentes el día en que pagas son los que aplican a ese pedido.</p>
     </section>
     <section id="law">
-      <h2>Law</h2>
-      <p>These terms use the laws of the State of New Mexico, excluding conflict-of-law rules.</p>
+      <h2 class="l-en" lang="en">Law</h2><h2 class="l-es" lang="es">Ley aplicable</h2>
+      <p class="l-en" lang="en">These terms use the laws of the State of New Mexico, excluding conflict-of-law rules.</p><p class="l-es" lang="es">Estos términos se rigen por las leyes del estado de Nuevo México, sin incluir las normas sobre conflicto de leyes.</p>
     </section>
     <section id="contact-terms">
-      <h2>Contact</h2>
-      <p>Mircho Plaza, Owner, Daymark<br>Phone: <a href="tel:+15057508364">(505) 750-8364</a><br>Email: <a href="mailto:daymarkbymircho@gmail.com">daymarkbymircho@gmail.com</a></p>
+      <h2 class="l-en" lang="en">Contact</h2><h2 class="l-es" lang="es">Contacto</h2>
+      <p class="l-en" lang="en">Mircho Plaza, Owner, Daymark<br>Phone: <a href="tel:+15057508364">(505) 750-8364</a><br>Email: <a href="mailto:daymarkbymircho@gmail.com">daymarkbymircho@gmail.com</a></p><p class="l-es" lang="es">Mircho Plaza, propietario, Daymark<br>Teléfono: <a href="tel:+15057508364">(505) 750-8364</a><br>Correo: <a href="mailto:daymarkbymircho@gmail.com">daymarkbymircho@gmail.com</a></p>
     </section>
   </article>
   </div>
@@ -123,26 +152,27 @@
   <div class="wrap foot-in">
     <div>
       <a class="brand brand-foot" href="index.html"><img class="brand-mark" src="assets/daymark-mark.png" alt="" width="36" height="36"><span class="brand-text">Daymark <span class="dot">•</span> <em>by Mircho</em></span></a>
-      <p class="muted">We'll make your year!</p>
+      <p class="l-en muted" lang="en">We'll make your year!</p><p class="l-es muted" lang="es">¡Haremos de tu año algo especial!</p>
     </div>
     <div>
-      <h4>Contact</h4>
-      <p>Mircho Plaza, Owner<br>
+      <h4 class="l-en" lang="en">Contact</h4><h4 class="l-es" lang="es">Contacto</h4>
+      <p><span class="l-en" lang="en">Mircho Plaza, Owner</span><span class="l-es" lang="es">Mircho Plaza, propietario</span><br>
       <a href="mailto:daymarkbymircho@gmail.com">daymarkbymircho@gmail.com</a><br>
       <a href="tel:+15057508364">(505) 750-8364</a></p>
     </div>
     <div>
-      <h4>Refunds</h4>
-      <p>30-day no-questions-asked money-back guarantee on the $49 Full File.</p>
+      <h4 class="l-en" lang="en">Refunds</h4><h4 class="l-es" lang="es">Reembolsos</h4>
+      <p class="l-en" lang="en">30-day no-questions-asked money-back guarantee on the $49 Full File.</p><p class="l-es" lang="es">Garantía de devolución de dinero de 30 días, sin preguntas, en el archivo completo de $49.</p>
     </div>
     <div>
-      <h4>Legal</h4>
-      <p><a href="terms.html" aria-current="page" class="legal-current">Terms</a><br>
-      <a href="privacy.html">Privacy</a></p>
+      <h4 class="l-en" lang="en">Legal</h4><h4 class="l-es" lang="es">Legal</h4>
+      <p><a href="terms.html" aria-current="page" class="legal-current"><span class="l-en" lang="en">Terms</span><span class="l-es" lang="es">Términos</span></a><br>
+      <a href="privacy.html"><span class="l-en" lang="en">Privacy</span><span class="l-es" lang="es">Privacidad</span></a></p>
     </div>
   </div>
   <p class="copy">© 2026 Daymark by Mircho</p>
 </footer>
 
+<script src="lang.js?v=1"></script>
 </body>
 </html>

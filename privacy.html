@@ -13,7 +13,32 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=3">
+<script>
+/* Language, decided before first paint: ?lang= in the URL, then the saved choice, then the browser language. */
+(function(){
+  var KEY='daymark-site-lang', lang=null, q=null;
+  function ok(v){return v==='en'||v==='es';}
+  try{ q=(new URLSearchParams(location.search).get('lang')||'').toLowerCase(); }catch(e){}
+  if(ok(q)){ lang=q; try{ localStorage.setItem(KEY,lang); }catch(e){} }
+  if(!lang){ try{ var s=localStorage.getItem(KEY); if(ok(s)) lang=s; }catch(e){} }
+  if(!lang){
+    var list=[];
+    try{
+      if(navigator.languages&&navigator.languages.length) list=Array.prototype.slice.call(navigator.languages);
+      else if(navigator.language) list=[navigator.language];
+    }catch(e){}
+    lang='en';
+    for(var i=0;i<list.length;i++){
+      if(typeof list[i]!=='string') continue;
+      var v=list[i].toLowerCase();
+      if(v.indexOf('es')===0){ lang='es'; break; }
+      if(v.indexOf('en')===0){ lang='en'; break; }
+    }
+  }
+  document.documentElement.lang=lang;
+})();
+</script>
+<link rel="stylesheet" href="styles.css?v=6">
 <style>
 /* Terms and Privacy pages only (kept inline so styles.css is unchanged) */
 .legal-hero{background:radial-gradient(900px 420px at 85% -20%,rgba(237,90,11,.18),transparent 60%),var(--char2);color:#fff;padding:56px 0 60px}
@@ -41,76 +66,81 @@
 
 <header class="nav" id="top">
   <div class="nav-in">
-    <a class="brand" href="index.html" aria-label="Daymark by Mircho — home">
+    <a class="brand" href="index.html" aria-label="Daymark by Mircho — home" data-es-aria-label="Daymark by Mircho — inicio">
       <img class="brand-mark" src="assets/daymark-mark.png" alt="" width="36" height="36">
       <span class="brand-text">Daymark <span class="dot">•</span> <em>by Mircho</em></span>
     </a>
-    <nav class="links" aria-label="Page sections">
-      <a href="index.html#layouts">Layouts</a>
-      <a href="index.html#what-you-get">What You Get</a>
-      <a href="index.html#pricing">Pricing</a>
-      <a href="index.html#contact">Contact</a>
+    <nav class="links" aria-label="Page sections" data-es-aria-label="Secciones de la página">
+      <a href="index.html#layouts"><span class="l-en" lang="en">Layouts</span><span class="l-es" lang="es">Diseños</span></a>
+      <a href="index.html#what-you-get"><span class="l-en" lang="en">What You Get</span><span class="l-es" lang="es">Qué incluye</span></a>
+      <a href="index.html#pricing"><span class="l-en" lang="en">Pricing</span><span class="l-es" lang="es">Precios</span></a>
+      <a href="index.html#contact"><span class="l-en" lang="en">Contact</span><span class="l-es" lang="es">Contacto</span></a>
     </nav>
-    <a class="btn btn-orange btn-sm nav-cta" href="https://daymarkbymircho.gumroad.com/l/Daymark" rel="noopener">Get Full File — $49</a>
-    <a class="nav-pricing" href="index.html#pricing">Pricing</a>
+    <a class="btn btn-orange btn-sm nav-cta" href="https://daymarkbymircho.gumroad.com/l/Daymark" rel="noopener"><span class="l-en" lang="en">Get Full File — $49</span><span class="l-es cta-long" lang="es">Obtener el archivo completo — $49</span><span class="l-es cta-short" lang="es">Archivo completo — $49</span></a>
+    <div class="lang-switch" role="group" aria-label="Language / Idioma">
+      <button type="button" data-set-lang="en" lang="en" aria-pressed="true" aria-label="English">EN</button>
+      <button type="button" data-set-lang="es" lang="es" aria-pressed="false" aria-label="Español">ES</button>
+    </div>
+    <a class="nav-pricing" href="index.html#pricing"><span class="l-en" lang="en">Pricing</span><span class="l-es" lang="es">Precios</span></a>
   </div>
 </header>
 
 <main>
 <section class="legal-hero">
   <div class="wrap">
-    <p class="kicker">Legal</p>
-    <h1>Privacy Policy</h1>
-    <p class="legal-updated">Last updated: December 30, 2026</p>
+    <p class="l-en kicker" lang="en">Legal</p><p class="l-es kicker" lang="es">Legal</p>
+    <h1 class="l-en" lang="en">Privacy Policy</h1><h1 class="l-es" lang="es">Política de privacidad</h1>
+    <p class="l-en legal-updated" lang="en">Last updated: December 30, 2026</p><p class="l-es legal-updated" lang="es">Última actualización: 30 de diciembre de 2026</p>
   </div>
 </section>
 <div class="legal">
   <div class="wrap">
   <article class="legal-doc">
-    <p class="back"><a href="index.html">&larr; Back to Daymark home</a></p>
+    <p class="l-en back" lang="en"><a href="index.html">&larr; Back to Daymark home</a></p><p class="l-es back" lang="es"><a href="index.html">&larr; Volver al inicio de Daymark</a></p>
     <section id="who">
-      <h2>Who this covers</h2>
-      <p>This policy is for Daymark, operated by Mircho Plaza. It covers the Daymark website and the Daymark file.</p>
+      <h2 class="l-en" lang="en">Who this covers</h2><h2 class="l-es" lang="es">A quién cubre</h2>
+      <p class="l-en" lang="en">This policy is for Daymark, operated by Mircho Plaza. It covers the Daymark website and the Daymark file.</p><p class="l-es" lang="es">Esta política es de Daymark, operado por Mircho Plaza. Cubre el sitio web de Daymark y el archivo de Daymark.</p>
     </section>
     <section id="website">
-      <h2>The website</h2>
-      <p>The public page is <a href="https://daymarkbymircho.github.io" rel="noopener">https://daymarkbymircho.github.io</a></p>
-      <p>GitHub Pages hosts that page. A visit is covered by GitHub's privacy statement as well as this one. Daymark does not add analytics or advertising to that page.</p>
+      <h2 class="l-en" lang="en">The website</h2><h2 class="l-es" lang="es">El sitio web</h2>
+      <p class="l-en" lang="en">The public page is <a href="https://daymarkbymircho.github.io" rel="noopener">https://daymarkbymircho.github.io</a></p><p class="l-es" lang="es">La página pública es <a href="https://daymarkbymircho.github.io" rel="noopener">https://daymarkbymircho.github.io</a></p>
+      <p class="l-en" lang="en">GitHub Pages hosts that page. A visit is covered by GitHub's privacy statement as well as this one. Daymark does not add analytics or advertising to that page.</p><p class="l-es" lang="es">GitHub Pages aloja esa página. Una visita está cubierta por la declaración de privacidad de GitHub y también por esta. Daymark no agrega herramientas de análisis ni publicidad a esa página.</p>
+    <p class="l-en" lang="en">This website remembers your language choice in your browser.</p><p class="l-es" lang="es">Este sitio web guarda en tu navegador el idioma que eliges.</p>
     </section>
     <section id="checkout">
-      <h2>Checkout</h2>
-      <p>The $49 file is sold through Gumroad. They collect the buyer's name, email, and payment details, charge the card, and handle tax. Daymark does not see or store the card number. Gumroad's privacy policy: <a href="https://gumroad.com/privacy" rel="noopener">https://gumroad.com/privacy</a></p>
-      <p>After a $49 order, Daymark may receive your name and email from Gumroad. That is used to answer a question about the order. It is not sold, and it is not used for a mailing list.</p>
+      <h2 class="l-en" lang="en">Checkout</h2><h2 class="l-es" lang="es">Pago</h2>
+      <p class="l-en" lang="en">The $49 file is sold through Gumroad. They collect the buyer's name, email, and payment details, charge the card, and handle tax. Daymark does not see or store the card number. Gumroad's privacy policy: <a href="https://gumroad.com/privacy" rel="noopener">https://gumroad.com/privacy</a></p><p class="l-es" lang="es">El archivo de $49 se vende a través de Gumroad. Ellos recopilan el nombre, el correo y los datos de pago del comprador, cobran la tarjeta y se encargan de los impuestos. Daymark no ve ni guarda el número de tarjeta. Política de privacidad de Gumroad: <a href="https://gumroad.com/privacy" rel="noopener">https://gumroad.com/privacy</a></p>
+      <p class="l-en" lang="en">After a $49 order, Daymark may receive your name and email from Gumroad. That is used to answer a question about the order. It is not sold, and it is not used for a mailing list.</p><p class="l-es" lang="es">Después de un pedido de $49, Daymark puede recibir tu nombre y correo de Gumroad. Se usan para responder preguntas sobre el pedido. No se venden ni se usan para una lista de correo.</p>
     </section>
     <section id="the-file">
-      <h2>The Daymark file</h2>
-      <p>The file runs in your browser. Your calendar is saved automatically in this browser's storage on your device, and in any file you download. Clearing your browser data removes it. The file does not send your calendar, logo, or notes to Daymark. There is no account.</p>
-      <p>Only your license key is sent to Gumroad to check it: when you enter it, during the 30-day refund window, and about once a month after that. Daymark sends no calendar or personal data with these checks.</p>
+      <h2 class="l-en" lang="en">The Daymark file</h2><h2 class="l-es" lang="es">El archivo de Daymark</h2>
+      <p class="l-en" lang="en">The file runs in your browser. Your calendar is saved automatically in this browser's storage on your device, and in any file you download. Clearing your browser data removes it. The file does not send your calendar, logo, or notes to Daymark. There is no account.</p><p class="l-es" lang="es">El archivo funciona en tu navegador. Tu calendario se guarda automáticamente en el almacenamiento de este navegador en tu dispositivo y en cualquier archivo que descargues. Si borras los datos del navegador, se elimina. El archivo no envía tu calendario, tu logo ni tus notas a Daymark. No hay cuenta.</p>
+      <p class="l-en" lang="en">Only your license key is sent to Gumroad to check it: when you enter it, during the 30-day refund window, and about once a month after that. Daymark sends no calendar or personal data with these checks.</p><p class="l-es" lang="es">Solo se envía tu clave de licencia a Gumroad para comprobarla: cuando la introduces, durante los 30 días del plazo de reembolso y después aproximadamente una vez al mes. Daymark no envía datos del calendario ni datos personales con estas comprobaciones.</p>
     </section>
     <section id="setup">
-      <h2>Done-for-you setup</h2>
-      <p>If you buy setup, you send the logo and the dates so the calendar can be built. Those materials are used for that order and for support on that order. They are not sold.</p>
-      <p>Setup is arranged by email and paid through PayPal before the print-ready file is sent. PayPal handles the payment; Daymark does not see or store card numbers. PayPal's privacy policy: <a href="https://www.paypal.com/us/legalhub/privacy-full" rel="noopener">https://www.paypal.com/us/legalhub/privacy-full</a>. Your name, email, and phone number are used only for that order.</p>
+      <h2 class="l-en" lang="en">Done-for-you setup</h2><h2 class="l-es" lang="es">Configuración hecha por nosotros</h2>
+      <p class="l-en" lang="en">If you buy setup, you send the logo and the dates so the calendar can be built. Those materials are used for that order and for support on that order. They are not sold.</p><p class="l-es" lang="es">Si compras la configuración, envías el logo y las fechas para que podamos armar el calendario. Esos materiales se usan para ese pedido y para dar soporte sobre ese pedido. No se venden.</p>
+      <p class="l-en" lang="en">Setup is arranged by email and paid through PayPal before the print-ready file is sent. PayPal handles the payment; Daymark does not see or store card numbers. PayPal's privacy policy: <a href="https://www.paypal.com/us/legalhub/privacy-full" rel="noopener">https://www.paypal.com/us/legalhub/privacy-full</a>. Your name, email, and phone number are used only for that order.</p><p class="l-es" lang="es">La configuración se coordina por correo y se paga a través de PayPal antes de enviar el archivo listo para imprimir. PayPal procesa el pago; Daymark no ve ni guarda números de tarjeta. Política de privacidad de PayPal: <a href="https://www.paypal.com/us/legalhub/privacy-full" rel="noopener">https://www.paypal.com/us/legalhub/privacy-full</a>. Tu nombre, correo y número de teléfono se usan solo para ese pedido.</p>
     </section>
     <section id="children">
-      <h2>Children</h2>
-      <p>Daymark is sold to adults. It is not directed at children under 13.</p>
+      <h2 class="l-en" lang="en">Children</h2><h2 class="l-es" lang="es">Niños</h2>
+      <p class="l-en" lang="en">Daymark is sold to adults. It is not directed at children under 13.</p><p class="l-es" lang="es">Daymark se vende a adultos. No está dirigido a niños menores de 13 años.</p>
     </section>
     <section id="retention">
-      <h2>Retention</h2>
-      <p>Order emails and setup materials are kept as long as needed for the order, support, and tax records, then deleted. Ask anytime and your setup files will be deleted.</p>
+      <h2 class="l-en" lang="en">Retention</h2><h2 class="l-es" lang="es">Conservación de datos</h2>
+      <p class="l-en" lang="en">Order emails and setup materials are kept as long as needed for the order, support, and tax records, then deleted. Ask anytime and your setup files will be deleted.</p><p class="l-es" lang="es">Los correos de pedidos y los materiales de configuración se conservan mientras hagan falta para el pedido, el soporte y los registros fiscales, y luego se eliminan. Pídelo cuando quieras y eliminaremos tus archivos de configuración.</p>
     </section>
     <section id="choices">
-      <h2>Your choices</h2>
-      <p>To see, correct, or delete what Daymark holds about you, email <a href="mailto:daymarkbymircho@gmail.com">daymarkbymircho@gmail.com</a>.</p>
+      <h2 class="l-en" lang="en">Your choices</h2><h2 class="l-es" lang="es">Tus opciones</h2>
+      <p class="l-en" lang="en">To see, correct, or delete what Daymark holds about you, email <a href="mailto:daymarkbymircho@gmail.com">daymarkbymircho@gmail.com</a>.</p><p class="l-es" lang="es">Para ver, corregir o eliminar lo que Daymark guarda sobre ti, escribe a <a href="mailto:daymarkbymircho@gmail.com">daymarkbymircho@gmail.com</a>.</p>
     </section>
     <section id="changes">
-      <h2>Changes</h2>
-      <p>This policy can be updated on this page. The date at the top shows the latest version.</p>
+      <h2 class="l-en" lang="en">Changes</h2><h2 class="l-es" lang="es">Cambios</h2>
+      <p class="l-en" lang="en">This policy can be updated on this page. The date at the top shows the latest version.</p><p class="l-es" lang="es">Esta política puede actualizarse en esta página. La fecha de arriba muestra la versión más reciente.</p>
     </section>
     <section id="contact-privacy">
-      <h2>Contact</h2>
-      <p>Mircho Plaza, Owner, Daymark<br>Phone: <a href="tel:+15057508364">(505) 750-8364</a><br>Email: <a href="mailto:daymarkbymircho@gmail.com">daymarkbymircho@gmail.com</a></p>
+      <h2 class="l-en" lang="en">Contact</h2><h2 class="l-es" lang="es">Contacto</h2>
+      <p class="l-en" lang="en">Mircho Plaza, Owner, Daymark<br>Phone: <a href="tel:+15057508364">(505) 750-8364</a><br>Email: <a href="mailto:daymarkbymircho@gmail.com">daymarkbymircho@gmail.com</a></p><p class="l-es" lang="es">Mircho Plaza, propietario, Daymark<br>Teléfono: <a href="tel:+15057508364">(505) 750-8364</a><br>Correo: <a href="mailto:daymarkbymircho@gmail.com">daymarkbymircho@gmail.com</a></p>
     </section>
   </article>
   </div>
@@ -121,26 +151,27 @@
   <div class="wrap foot-in">
     <div>
       <a class="brand brand-foot" href="index.html"><img class="brand-mark" src="assets/daymark-mark.png" alt="" width="36" height="36"><span class="brand-text">Daymark <span class="dot">•</span> <em>by Mircho</em></span></a>
-      <p class="muted">We'll make your year!</p>
+      <p class="l-en muted" lang="en">We'll make your year!</p><p class="l-es muted" lang="es">¡Haremos de tu año algo especial!</p>
     </div>
     <div>
-      <h4>Contact</h4>
-      <p>Mircho Plaza, Owner<br>
+      <h4 class="l-en" lang="en">Contact</h4><h4 class="l-es" lang="es">Contacto</h4>
+      <p><span class="l-en" lang="en">Mircho Plaza, Owner</span><span class="l-es" lang="es">Mircho Plaza, propietario</span><br>
       <a href="mailto:daymarkbymircho@gmail.com">daymarkbymircho@gmail.com</a><br>
       <a href="tel:+15057508364">(505) 750-8364</a></p>
     </div>
     <div>
-      <h4>Refunds</h4>
-      <p>30-day no-questions-asked money-back guarantee on the $49 Full File.</p>
+      <h4 class="l-en" lang="en">Refunds</h4><h4 class="l-es" lang="es">Reembolsos</h4>
+      <p class="l-en" lang="en">30-day no-questions-asked money-back guarantee on the $49 Full File.</p><p class="l-es" lang="es">Garantía de devolución de dinero de 30 días, sin preguntas, en el archivo completo de $49.</p>
     </div>
     <div>
-      <h4>Legal</h4>
-      <p><a href="terms.html">Terms</a><br>
-      <a href="privacy.html" aria-current="page" class="legal-current">Privacy</a></p>
+      <h4 class="l-en" lang="en">Legal</h4><h4 class="l-es" lang="es">Legal</h4>
+      <p><a href="terms.html"><span class="l-en" lang="en">Terms</span><span class="l-es" lang="es">Términos</span></a><br>
+      <a href="privacy.html" aria-current="page" class="legal-current"><span class="l-en" lang="en">Privacy</span><span class="l-es" lang="es">Privacidad</span></a></p>
     </div>
   </div>
   <p class="copy">© 2026 Daymark by Mircho</p>
 </footer>
 
+<script src="lang.js?v=1"></script>
 </body>
 </html>
