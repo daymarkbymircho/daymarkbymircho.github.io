@@ -95,6 +95,15 @@ h2{font-size:clamp(28px,3.4vw,42px);max-width:20em}
 .tiers b{color:var(--green);margin-right:6px}
 .fine{text-align:center;color:var(--muted);margin:32px 0 0;font-size:15px}
 
+/* partner */
+.partner-in{text-align:center}
+.partner-in h2{margin:0 auto}
+.partner-lead{font-size:clamp(17px,1.5vw,20px);color:#e0d6c6;margin:18px auto 0;max-width:36em}
+.partner-points{text-align:left}
+.partner-cta{margin-top:40px}
+.partner-note{margin:20px 0 0;color:#cfc4b2;font-size:15px}
+.partner-note b{color:#ffb27d;letter-spacing:.04em}
+
 /* footer */
 .footer{background:var(--char2);color:#cfc4b2;padding:64px 0 28px}
 .foot-in{display:grid;grid-template-columns:1.2fr 1.2fr 1.4fr .6fr;gap:36px}
