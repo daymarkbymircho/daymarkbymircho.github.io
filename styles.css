@@ -221,3 +221,39 @@ html:not([lang="es"]) .l-es{display:none!important}
   html[lang="es"] .nav-cta .cta-short{display:inline}
 }
 @media (min-width:981px) and (max-width:1199px){ html[lang="es"] .nav-in{gap:18px} }
+
+/* Make the language switch easier to recognize */
+.lang-globe{display:block;width:18px;height:18px;flex:none;margin:0 2px 0 6px;color:#efe8dc}
+.lang-switch .lang-es-short{display:inline}
+.lang-switch .lang-es-full{display:none}
+.lang-switch button{white-space:nowrap}
+@media (min-width:600px) and (max-width:980px),(min-width:1140px){
+  .lang-switch .lang-es-short{display:none}
+  .lang-switch .lang-es-full{display:inline}
+}
+@media (min-width:1140px){
+  .nav-in{gap:20px}
+  .links{gap:20px}
+  html[lang="es"] .nav-cta .cta-long{display:none}
+  html[lang="es"] .nav-cta .cta-short{display:inline}
+}
+@media (max-width:480px){
+  .lang-globe{width:14px;height:14px;margin:0 0 0 4px}
+  .lang-switch button{min-width:32px;padding:0 5px}
+}
+@media (min-width:420px) and (max-width:540px){
+  .nav-in{gap:12px}
+  .lang-globe{width:14px;height:14px;margin:0 0 0 4px}
+  .lang-switch{gap:3px}
+  .lang-switch button{min-width:32px;padding:0 5px}
+}
+@media (min-width:420px) and (max-width:450px){
+  .nav .brand-text .dot,.nav .brand-text em{display:none}
+}
+@media (min-width:981px) and (max-width:1099px){
+  .nav-in{gap:12px}
+  .links{gap:14px}
+}
+@media (max-width:359px){
+  .lang-globe{display:none}
+}
